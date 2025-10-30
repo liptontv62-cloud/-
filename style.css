@@ -1,0 +1,164 @@
+/* Reset и базовые стили */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    color: #333;
+    background-color: #f9f9f9;
+    padding: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+    border-bottom: 2px solid #ddd;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #222;
+}
+
+/* Form */
+form {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+button[type="submit"] {
+    background: #007bff;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 100%;
+}
+
+button[type="submit"]:hover,
+button[type="submit"]:focus {
+    background: #0056b3;
+    outline: 2px solid #007bff;
+}
+
+/* Tasks List */
+.tasks-list {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+
+.task-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.task-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #222;
+}
+
+.task-description {
+    color: #666;
+    font-style: italic;
+}
+
+.delete-btn {
+    align-self: flex-end;
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.delete-btn:hover,
+.delete-btn:focus {
+    background: #c82333;
+    outline: 2px solid #dc3545;
+}
+
+/* Адаптивность: Мобильный-first */
+@media (min-width: 481px) {
+    body {
+        padding: 2rem;
+    }
+    
+    .tasks-list {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    
+    button[type="submit"] {
+        width: auto;
+        align-self: flex-start;
+    }
+}
+
+@media (min-width: 1025px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    form {
+        padding: 2rem;
+    }
+    
+    .tasks-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .task-card {
+        padding: 2rem;
+    }
+}
